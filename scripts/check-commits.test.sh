@@ -29,6 +29,17 @@ expect() {
 	printf 'ok %s\n' "$label"
 }
 
+expect_output() {
+	local expected=$1 label=$2 pattern=$3 output status=0
+	shift 3
+	output=$(bash "$checker" "$@" 2>&1) || status=$?
+	if [[ $status != "$expected" || $output != *"$pattern"* ]]; then
+		printf 'FAIL %s: expected status %s and output containing %s, got %s\n%s\n' "$label" "$expected" "$pattern" "$status" "$output" >&2
+		exit 1
+	fi
+	printf 'ok %s\n' "$label"
+}
+
 for type in feat fix docs test refactor perf build ci chore style revert deps; do
 	commit "$type: exercise valid type"$'\n\nRefs #6'
 done
@@ -47,6 +58,37 @@ expect 0 'all types, scopes, breaking forms and internal periods' "$base" "$vali
 LC_ALL=C expect 0 'digit start, CRLF trailers and a 72-character em-dash subject under a byte-counting caller locale' "$base" "$valid_head" "$branch"
 expect 0 'range argument' "$base..$valid_head" "$branch"
 expect 0 'empty range' "$valid_head" "$valid_head" "$branch"
+
+dependabot_base=$(git rev-parse HEAD)
+commit $'deps: bump nodatime from 3.3.5 to 3.3.6\n\nBumps [NodaTime](https://github.com/nodatime/nodatime) from 3.3.5 to 3.3.6.\n\n- [Release notes](https://github.com/nodatime/nodatime/releases)\n- [Commits](https://github.com/nodatime/nodatime/compare/3.3.5...3.3.6)\n\n---\nupdated-dependencies:\n- dependency-name: NodaTime\n  dependency-version: 3.3.6\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n\nSigned-off-by: dependabot[bot] <support@github.com>'
+nodatime_head=$(git rev-parse HEAD)
+expect 0 'Dependabot NuGet commit without Refs and with Dependabot body' "$dependabot_base" "$nodatime_head" dependabot/nuget/nodatime-3.3.6
+commit 'deps: bump the github-actions-minor-patch group across 1 directory with 3 updates'
+dependabot_head=$(git rev-parse HEAD)
+expect 0 'grouped Dependabot subject over 72 characters' "$dependabot_base" "$dependabot_head" dependabot/github_actions/actions/checkout-7.0.2
+expect_output 1 'Dependabot-shaped commit fails on another branch without Refs' 'final paragraph must contain Refs #<issue>' "$dependabot_base" "$nodatime_head" "$branch"
+expect_output 1 'long grouped Dependabot subject fails on another branch' 'subject exceeds 72 characters' "$nodatime_head" "$dependabot_head" "$branch"
+
+dependabot_bad() {
+	local label=$1 message=$2 pattern=$3 previous output status=0
+	previous=$(git rev-parse HEAD)
+	commit "$message"
+	output=$(bash "$checker" "$previous" HEAD dependabot/nuget/example 2>&1) || status=$?
+	if [[ $status != 1 || $output != *"$pattern"* ]]; then
+		printf 'FAIL %s: expected status 1 and output containing %s, got %s\n%s\n' "$label" "$pattern" "$status" "$output" >&2
+		exit 1
+	fi
+	printf 'ok %s\n' "$label"
+}
+
+dependabot_bad 'Dependabot requires the deps type' $'ci: bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'Dependabot commits must use the deps type'
+dependabot_bad 'Dependabot keeps uppercase first-letter rejection' $'deps: Bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'subject must have an allowed type'
+dependabot_bad 'Dependabot keeps trailing full-stop rejection' $'deps: bump nodatime from 3.3.5 to 3.3.6.\n\nNo refs' 'subject must not end with a full stop'
+dependabot_bad 'Dependabot keeps breaking marker/footer pairing' $'deps!: bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'breaking changes require both ! and a BREAKING CHANGE: footer'
+
+for bad_dependabot_branch in dependabot xdependabot/nuget/foo Dependabot/nuget/foo; do
+	expect_output 1 "branch $bad_dependabot_branch does not get Dependabot exemption" "branch '$bad_dependabot_branch' must match" "$dependabot_base" "$dependabot_base" "$bad_dependabot_branch"
+done
 
 bad() {
 	local label=$1 message=$2 previous
