@@ -63,22 +63,20 @@ dependabot_base=$(git rev-parse HEAD)
 commit $'deps: bump nodatime from 3.3.5 to 3.3.6\n\nBumps [NodaTime](https://github.com/nodatime/nodatime) from 3.3.5 to 3.3.6.\n\n- [Release notes](https://github.com/nodatime/nodatime/releases)\n- [Commits](https://github.com/nodatime/nodatime/compare/3.3.5...3.3.6)\n\n---\nupdated-dependencies:\n- dependency-name: NodaTime\n  dependency-version: 3.3.6\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n\nSigned-off-by: dependabot[bot] <support@github.com>'
 nodatime_head=$(git rev-parse HEAD)
 expect 0 'Dependabot NuGet commit without Refs and with Dependabot body' "$dependabot_base" "$nodatime_head" dependabot/nuget/nodatime-3.3.6
-commit 'deps: bump the github-actions-minor-patch group across 1 directory with 3 updates'
-dependabot_head=$(git rev-parse HEAD)
-expect 0 'grouped Dependabot subject over 72 characters' "$dependabot_base" "$dependabot_head" dependabot/github_actions/actions/checkout-7.0.2
+commit 'deps: bump Microsoft.Extensions.DependencyInjection.Abstractions from 10.0.0 to 10.0.1'
+long_package_head=$(git rev-parse HEAD)
+expect 0 'long single-package Dependabot subject' "$dependabot_base" "$long_package_head" dependabot/nuget/microsoft.extensions.dependencyinjection.abstractions-10.0.1
 expect_output 1 'Dependabot-shaped commit fails on another branch without Refs' 'final paragraph must contain Refs #<issue>' "$dependabot_base" "$nodatime_head" "$branch"
-expect_output 1 'long grouped Dependabot subject fails on another branch' 'subject exceeds 72 characters' "$nodatime_head" "$dependabot_head" "$branch"
+expect_output 1 'long single-package Dependabot subject fails on another branch' 'subject exceeds 72 characters' "$nodatime_head" "$long_package_head" "$branch"
+commit 'deps: bump the github-actions-minor-patch group with 3 updates'
+short_group_head=$(git rev-parse HEAD)
+expect 0 'short grouped Dependabot subject' "$long_package_head" "$short_group_head" dependabot/github_actions/actions/checkout-7.0.2
 
 dependabot_bad() {
-	local label=$1 message=$2 pattern=$3 previous output status=0
+	local label=$1 message=$2 pattern=$3 previous
 	previous=$(git rev-parse HEAD)
 	commit "$message"
-	output=$(bash "$checker" "$previous" HEAD dependabot/nuget/example 2>&1) || status=$?
-	if [[ $status != 1 || $output != *"$pattern"* ]]; then
-		printf 'FAIL %s: expected status 1 and output containing %s, got %s\n%s\n' "$label" "$pattern" "$status" "$output" >&2
-		exit 1
-	fi
-	printf 'ok %s\n' "$label"
+	expect_output 1 "$label" "$pattern" "$previous" HEAD dependabot/nuget/example
 }
 
 dependabot_bad 'Dependabot requires the deps type' $'ci: bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'Dependabot commits must use the deps type'
