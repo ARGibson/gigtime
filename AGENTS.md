@@ -35,6 +35,8 @@ Examples:
 - **Never use a package version published less than 24 hours ago.** After every package change, run `dotnet run scripts/check-package-age.cs` from the repo root; it fails on a version younger than 24 hours or missing from nuget.org.
 - **Add or upgrade with `dotnet add <project> package <id> --version <version>`,** then run the age check, and commit the change on its own with a `deps:` subject, including the updated `packages.lock.json` files.
 - **Restore with `dotnet restore --locked-mode`.** Commit every `packages.lock.json`; CI refuses a restore that would change one.
+- **Review and squash-merge Dependabot pull requests like any other.** Keep their `deps:` subject as the squash title, lowercased at merge (`deps: Bump …` becomes `deps: bump …`).
+- **Repair Dependabot lock files when needed.** Dependabot may omit a project-reference-only lock-file update ([dependabot/dependabot-core#13950](https://github.com/dependabot/dependabot-core/issues/13950)); if locked restore fails on its pull request, check out its branch, run `dotnet restore --force-evaluate`, and commit the changed lock files with a `deps:` subject.
 - **Do not change `nuget.config`, `Directory.Build.props`, `.editorconfig`, the scripts in `scripts/` or the age threshold in a feature branch.** Change them in their own pull request.
 
 ## Code

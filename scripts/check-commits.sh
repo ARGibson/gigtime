@@ -35,13 +35,17 @@ scopes='domain|contracts|platform|server|cli|tests|repo'
 branch_pattern="^($types)/[1-9][0-9]*-[a-z0-9]+(-[a-z0-9]+)*$"
 subject_pattern="^($types)(\(($scopes)\))?(!)?: ([^[:upper:][:space:]].*)$"
 failures=0
+dependabot=false
+[[ $branch != dependabot/* ]] || dependabot=true
+nuget_dependabot=false
+[[ $branch != dependabot/nuget/* ]] || nuget_dependabot=true
 
 fail() {
 	printf 'FAIL %s: %s\n' "$1" "$2" >&2
 	failures=$((failures + 1))
 }
 
-if [[ ! $branch =~ $branch_pattern ]]; then
+if [[ $dependabot != true && ! $branch =~ $branch_pattern ]]; then
 	fail "$head_sha" "branch '$branch' must match <type>/<issue>-<slug>"
 fi
 
@@ -53,15 +57,24 @@ while IFS= read -r commit; do
 		done <<< "$raw_message"
 	)
 	subject=${message%%$'\n'*}
+	subject_for_pattern=$subject
 	breaking=false
 
-	if [[ $subject =~ $subject_pattern ]]; then
+	if [[ $dependabot == true && ! $subject =~ ^deps(\(|!|:) ]]; then
+		fail "$commit" 'Dependabot commits must use the deps type'
+	fi
+
+	if [[ $nuget_dependabot == true && $subject == 'deps: Bump '* ]]; then
+		subject_for_pattern=${subject/deps: Bump /deps: bump }
+	fi
+
+	if [[ $subject_for_pattern =~ $subject_pattern ]]; then
 		[[ ${BASH_REMATCH[4]} != '!' ]] || breaking=true
 	else
 		fail "$commit" 'subject must have an allowed type, optional scope/!, and a nonempty description without an uppercase first letter'
 	fi
 
-	if (( ${#subject} > 72 )); then
+	if [[ $dependabot != true ]] && (( ${#subject} > 72 )); then
 		fail "$commit" 'subject exceeds 72 characters including its prefix'
 	fi
 
@@ -79,7 +92,7 @@ while IFS= read -r commit; do
 		[[ ! $line =~ ^BREAKING\ CHANGE:\ .+ ]] || breaking_footer=true
 	done <<< "$footer"
 
-	if [[ $refs != true ]]; then
+	if [[ $dependabot != true && $refs != true ]]; then
 		fail "$commit" 'final paragraph must contain Refs #<issue> (keep trailers such as Co-Authored-By in the same paragraph)'
 	fi
 
