@@ -63,6 +63,11 @@ dependabot_base=$(git rev-parse HEAD)
 commit $'deps: bump nodatime from 3.3.5 to 3.3.6\n\nBumps [NodaTime](https://github.com/nodatime/nodatime) from 3.3.5 to 3.3.6.\n\n- [Release notes](https://github.com/nodatime/nodatime/releases)\n- [Commits](https://github.com/nodatime/nodatime/compare/3.3.5...3.3.6)\n\n---\nupdated-dependencies:\n- dependency-name: NodaTime\n  dependency-version: 3.3.6\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n\nSigned-off-by: dependabot[bot] <support@github.com>'
 nodatime_head=$(git rev-parse HEAD)
 expect 0 'Dependabot NuGet commit without Refs and with Dependabot body' "$dependabot_base" "$nodatime_head" dependabot/nuget/nodatime-3.3.6
+commit 'deps: Bump NodaTime from 3.3.5 to 3.3.6'
+bump_nodatime_head=$(git rev-parse HEAD)
+expect 0 'capitalized single-package NuGet subject' "$nodatime_head" "$bump_nodatime_head" dependabot/nuget/nodatime-3.3.6
+expect_output 1 'capitalized single-package subject fails on an Actions branch' 'subject must have an allowed type' "$nodatime_head" "$bump_nodatime_head" dependabot/github_actions/actions/checkout-7.0.2
+expect_output 1 'capitalized single-package subject fails on a regular branch' 'subject must have an allowed type' "$nodatime_head" "$bump_nodatime_head" "$branch"
 commit 'deps: bump Microsoft.Extensions.DependencyInjection.Abstractions from 10.0.0 to 10.0.1'
 long_package_head=$(git rev-parse HEAD)
 expect 0 'long single-package Dependabot subject' "$dependabot_base" "$long_package_head" dependabot/nuget/microsoft.extensions.dependencyinjection.abstractions-10.0.1
@@ -72,15 +77,85 @@ commit 'deps: bump the github-actions-minor-patch group with 3 updates'
 short_group_head=$(git rev-parse HEAD)
 expect 0 'short grouped Dependabot subject' "$long_package_head" "$short_group_head" dependabot/github_actions/actions/checkout-7.0.2
 
+public_dependabot_message=$(cat <<'DEPENDABOT_COMMIT'
+deps: Bump the nuget-deps group with 8 updates
+
+Bumps Microsoft.Extensions.Caching.Memory from 10.0.16 to 11.0.1
+Bumps Microsoft.Extensions.DependencyInjection from 10.0.16 to 11.0.1
+Bumps Microsoft.Extensions.Http from 10.0.16 to 11.0.1
+Bumps Microsoft.Extensions.Logging from 10.0.16 to 11.0.1
+Bumps Microsoft.Extensions.Logging.Console from 10.0.16 to 11.0.1
+Bumps Microsoft.NET.ILLink.Tasks from 10.0.16 to 11.0.1
+Bumps System.Reflection.MetadataLoadContext from 10.0.16 to 11.0.1
+Bumps System.Threading.RateLimiting from 10.0.16 to 11.0.1
+
+---
+updated-dependencies:
+- dependency-name: Microsoft.Extensions.Caching.Memory
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+- dependency-name: Microsoft.Extensions.DependencyInjection
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+- dependency-name: Microsoft.Extensions.Http
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+- dependency-name: Microsoft.Extensions.Logging
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+- dependency-name: Microsoft.Extensions.Logging.Console
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+- dependency-name: Microsoft.NET.ILLink.Tasks
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+- dependency-name: System.Reflection.MetadataLoadContext
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+- dependency-name: System.Threading.RateLimiting
+  dependency-version: 11.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: nuget-deps
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+DEPENDABOT_COMMIT
+)
+commit "$public_dependabot_message"
+public_dependabot_head=$(git rev-parse HEAD)
+expect 0 'public generated NuGet Dependabot message' "$short_group_head" "$public_dependabot_head" dependabot/nuget/refringe-spt-check-mods
+expect_output 1 'public generated message fails on a regular branch' 'subject must have an allowed type' "$short_group_head" "$public_dependabot_head" "$branch"
+
 dependabot_bad() {
-	local label=$1 message=$2 pattern=$3 previous
+	local label=$1 message=$2 pattern=$3 branch=${4:-dependabot/nuget/example} previous
 	previous=$(git rev-parse HEAD)
 	commit "$message"
-	expect_output 1 "$label" "$pattern" "$previous" HEAD dependabot/nuget/example
+	expect_output 1 "$label" "$pattern" "$previous" HEAD "$branch"
 }
 
 dependabot_bad 'Dependabot requires the deps type' $'ci: bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'Dependabot commits must use the deps type'
-dependabot_bad 'Dependabot keeps uppercase first-letter rejection' $'deps: Bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'subject must have an allowed type'
+dependabot_bad 'Dependabot keeps uppercase first-letter rejection on Actions' $'deps: Bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'subject must have an allowed type' dependabot/github_actions/actions/checkout-7.0.2
+dependabot_bad 'NuGet rejects uppercase BUMP' $'deps: BUMP NodaTime from 3.3.5 to 3.3.6\n\nNo refs' 'subject must have an allowed type'
+dependabot_bad 'NuGet rejects uppercase Update' $'deps: Update NodaTime from 3.3.5 to 3.3.6\n\nNo refs' 'subject must have an allowed type'
+dependabot_bad 'NuGet rejects capitalized scoped Bump' $'deps(cli): Bump NodaTime from 3.3.5 to 3.3.6\n\nNo refs' 'subject must have an allowed type'
+dependabot_bad 'NuGet rejects capitalized breaking Bump' $'deps!: Bump NodaTime from 3.3.5 to 3.3.6\n\nNo refs' 'subject must have an allowed type'
+dependabot_bad 'capitalized Bump keeps trailing full-stop rejection' $'deps: Bump NodaTime from 3.3.5 to 3.3.6.\n\nNo refs' 'subject must not end with a full stop'
+dependabot_bad 'capitalized Bump keeps breaking footer pairing' $'deps: Bump NodaTime from 3.3.5 to 3.3.6\n\nBREAKING CHANGE: clients use the new contract' 'breaking changes require both ! and a BREAKING CHANGE: footer'
 dependabot_bad 'Dependabot keeps trailing full-stop rejection' $'deps: bump nodatime from 3.3.5 to 3.3.6.\n\nNo refs' 'subject must not end with a full stop'
 dependabot_bad 'Dependabot keeps breaking marker/footer pairing' $'deps!: bump nodatime from 3.3.5 to 3.3.6\n\nNo refs' 'breaking changes require both ! and a BREAKING CHANGE: footer'
 

@@ -37,6 +37,8 @@ subject_pattern="^($types)(\(($scopes)\))?(!)?: ([^[:upper:][:space:]].*)$"
 failures=0
 dependabot=false
 [[ $branch != dependabot/* ]] || dependabot=true
+nuget_dependabot=false
+[[ $branch != dependabot/nuget/* ]] || nuget_dependabot=true
 
 fail() {
 	printf 'FAIL %s: %s\n' "$1" "$2" >&2
@@ -55,13 +57,18 @@ while IFS= read -r commit; do
 		done <<< "$raw_message"
 	)
 	subject=${message%%$'\n'*}
+	subject_for_pattern=$subject
 	breaking=false
 
 	if [[ $dependabot == true && ! $subject =~ ^deps(\(|!|:) ]]; then
 		fail "$commit" 'Dependabot commits must use the deps type'
 	fi
 
-	if [[ $subject =~ $subject_pattern ]]; then
+	if [[ $nuget_dependabot == true && $subject == 'deps: Bump '* ]]; then
+		subject_for_pattern=${subject/deps: Bump /deps: bump }
+	fi
+
+	if [[ $subject_for_pattern =~ $subject_pattern ]]; then
 		[[ ${BASH_REMATCH[4]} != '!' ]] || breaking=true
 	else
 		fail "$commit" 'subject must have an allowed type, optional scope/!, and a nonempty description without an uppercase first letter'
