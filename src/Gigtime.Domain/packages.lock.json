@@ -4,11 +4,11 @@
     "net10.0": {
       "JasperFx.Events": {
         "type": "Direct",
-        "requested": "[2.90.1, )",
-        "resolved": "2.90.1",
-        "contentHash": "+y/z+prDwr7dbxLSUscT7U2fBpeq62gwetntxCGJ+c93/8NGH3gGTA+OxqLQ4aTutdyEhRq63Mj+PNSKwPdfAQ==",
+        "requested": "[3.30.0, )",
+        "resolved": "3.30.0",
+        "contentHash": "63phSeWKS8hQvI/7iL5qChUA7eP2vUKhQuPf0Yuad+w4E6mWkLiryOlZYhLSWWxcB92smOGTfucTJPPQDzBWcQ==",
         "dependencies": {
-          "JasperFx": "2.90.1"
+          "JasperFx": "3.30.0"
         }
       },
       "NodaTime": {
@@ -19,8 +19,8 @@
       },
       "FastExpressionCompiler": {
         "type": "Transitive",
-        "resolved": "5.4.1",
-        "contentHash": "nqMykMspK5cQd35Y8ulQzAujxCcCwZVUne32pC5xNpXqrbPCuKOPMWkKHJ3LveAZPm6dsVvump0TJ1SZ9RzfTQ=="
+        "resolved": "6.0.0",
+        "contentHash": "EvY3eiWFnSYAUd4F4zvt3VTe8z75XxfqEUW3Fp2SsM1El4rfSNzah49/DLk6VlkL5yOLHZXf6XL19HQrcgTDxg=="
       },
       "ImTools": {
         "type": "Transitive",
@@ -29,10 +29,10 @@
       },
       "JasperFx": {
         "type": "Transitive",
-        "resolved": "2.90.1",
-        "contentHash": "SicusPAVu3D+uQy7J6F+7qHgHzQFirWz9dNV3rB3/HUxTAG9YnDN6oFqLfuyNy45M5e9PSq4qHwsIRa2BKHHtQ==",
+        "resolved": "3.30.0",
+        "contentHash": "B4TAhoR0862ZrWAtt8GzSJ8CyPCHCY7jTQp8lM/y10MunSnT93PANgd3ATec9CVI82+6e853Hfylew0QH+qpOQ==",
         "dependencies": {
-          "FastExpressionCompiler": "5.4.1",
+          "FastExpressionCompiler": "6.0.0",
           "ImTools": "4.0.0",
           "Microsoft.Bcl.TimeProvider": "10.0.0",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0",
@@ -40,8 +40,7 @@
           "Microsoft.Extensions.Hosting": "10.0.0",
           "Microsoft.Extensions.ObjectPool": "10.0.0",
           "Polly.Core": "8.6.5",
-          "Spectre.Console": "0.55.0",
-          "System.Linq.Dynamic.Core": "1.7.4"
+          "Spectre.Console": "0.55.0"
         }
       },
       "Microsoft.Bcl.TimeProvider": {
@@ -352,11 +351,6 @@
         "type": "Transitive",
         "resolved": "10.0.0",
         "contentHash": "uaFRda9NjtbJRkdx311eXlAA3n2em7223c1A8d1VWyl+4FL9vkG7y2lpPfBU9HYdj/9KgdRNdn1vFK8ZYCYT/A=="
-      },
-      "System.Linq.Dynamic.Core": {
-        "type": "Transitive",
-        "resolved": "1.7.4",
-        "contentHash": "2VJGKUdPjA59aqv/ehvBS+oVoFQqqsiVZlbcyDmuwypgy96Ss1/b8U13Yufk0TXtzveMWAPQAfnZzH+bs1r7Vw=="
       },
       "Spectre.Console": {
         "type": "CentralTransitive",
