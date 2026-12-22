@@ -4,7 +4,7 @@
 		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="Alba" Version="8.5.3" />
+		<PackageVersion Include="Alba" Version="9.0.1" />
 		<PackageVersion Include="Fisher" Version="1.21.1" />
 		<PackageVersion Include="JasperFx.Events" Version="2.90.1" />
 		<PackageVersion Include="NodaTime" Version="3.3.5" />

@@ -4,13 +4,14 @@
     "net10.0": {
       "Alba": {
         "type": "Direct",
-        "requested": "[8.5.3, )",
-        "resolved": "8.5.3",
-        "contentHash": "E4YOI8oaY4MUP63Xhl+xzuViycIE8sIw5XlIRbbqJg7UV04RrA1crUEXt4Pj9ezzvaQZJxol2J8gMeUpykLRQw==",
+        "requested": "[9.0.1, )",
+        "resolved": "9.0.1",
+        "contentHash": "bGujS4bScQYqhfST0IILqnHqVsiRaex2no1Ppb1r85p5pVc3JFjyOBjL9aryEhmUh7Paizgtfbdu8zbp8Tn8yg==",
         "dependencies": {
-          "IdentityModel": "6.2.0",
+          "Duende.IdentityModel": "8.1.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.0",
-          "Microsoft.AspNetCore.Mvc.Testing": "10.0.0"
+          "Microsoft.AspNetCore.Mvc.Testing": "10.0.0",
+          "Microsoft.Extensions.TimeProvider.Testing": "10.7.0"
         }
       },
       "Shouldly": {
@@ -56,6 +57,11 @@
           "System.Management": "6.0.1"
         }
       },
+      "Duende.IdentityModel": {
+        "type": "Transitive",
+        "resolved": "8.1.0",
+        "contentHash": "ncmC2ISg0efTqY74xI6gaLKlv4mErT5ruYK262dkSnAv07g9qYC2++q7AWWs1FyP2c0YZ6LvUtcoJmxZqYyVrA=="
+      },
       "EmptyFiles": {
         "type": "Transitive",
         "resolved": "4.4.0",
@@ -65,11 +71,6 @@
         "type": "Transitive",
         "resolved": "5.4.1",
         "contentHash": "nqMykMspK5cQd35Y8ulQzAujxCcCwZVUne32pC5xNpXqrbPCuKOPMWkKHJ3LveAZPm6dsVvump0TJ1SZ9RzfTQ=="
-      },
-      "IdentityModel": {
-        "type": "Transitive",
-        "resolved": "6.2.0",
-        "contentHash": "4AXZ6Tp+DNwrSSeBziiX/231i8ZpD77A9nEMyc68gLSCWG0kgWsIBeFquYcBebiIPkfB7GEXzCYuuLeR1QZJIQ=="
       },
       "ImTools": {
         "type": "Transitive",
@@ -467,6 +468,11 @@
         "type": "Transitive",
         "resolved": "10.0.0",
         "contentHash": "inRnbpCS0nwO/RuoZIAqxQUuyjaknOOnCEZB55KSMMjRhl0RQDttSmLSGsUJN3RQ3ocf5NDLFd2mOQViHqMK5w=="
+      },
+      "Microsoft.Extensions.TimeProvider.Testing": {
+        "type": "Transitive",
+        "resolved": "10.7.0",
+        "contentHash": "THd3CJ9e/ftm/3+Z69E51MQy4n46so4Zs/vUevMCYR5tjZsP+INqD4npXARVQwB2nnG+eQ8SI6ERLe/tn6gwSA=="
       },
       "Microsoft.IdentityModel.Abstractions": {
         "type": "Transitive",
