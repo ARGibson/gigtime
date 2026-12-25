@@ -49,8 +49,8 @@
       },
       "JasperFx": {
         "type": "Transitive",
-        "resolved": "2.90.1",
-        "contentHash": "SicusPAVu3D+uQy7J6F+7qHgHzQFirWz9dNV3rB3/HUxTAG9YnDN6oFqLfuyNy45M5e9PSq4qHwsIRa2BKHHtQ==",
+        "resolved": "2.102.0",
+        "contentHash": "C0d8tXlR1avOvaBpYWri0VzJtpgfmVkK8opXAu2A7fVxsxPVof1xIQj+s0qAOSN8uav7E18iMA6Xhfamh267jg==",
         "dependencies": {
           "FastExpressionCompiler": "5.4.1",
           "ImTools": "4.0.0",
@@ -496,30 +496,30 @@
       "gigtime.contracts": {
         "type": "Project",
         "dependencies": {
-          "NodaTime": "[3.3.5, )"
+          "NodaTime": "[3.3.7, )"
         }
       },
       "gigtime.domain": {
         "type": "Project",
         "dependencies": {
-          "JasperFx.Events": "[2.90.1, )",
-          "NodaTime": "[3.3.5, )"
+          "JasperFx.Events": "[2.102.0, )",
+          "NodaTime": "[3.3.7, )"
         }
       },
       "JasperFx.Events": {
         "type": "CentralTransitive",
-        "requested": "[2.90.1, )",
-        "resolved": "2.90.1",
-        "contentHash": "+y/z+prDwr7dbxLSUscT7U2fBpeq62gwetntxCGJ+c93/8NGH3gGTA+OxqLQ4aTutdyEhRq63Mj+PNSKwPdfAQ==",
+        "requested": "[2.102.0, )",
+        "resolved": "2.102.0",
+        "contentHash": "xDAgHYqNwiX4+S6gnevMNhLjI03NRUb2gGqIpAHTd0CXcprcqGb4nivvExHgPoAEh5H0HFNJvn6fVjNGrhhSZg==",
         "dependencies": {
-          "JasperFx": "2.90.1"
+          "JasperFx": "2.102.0"
         }
       },
       "NodaTime": {
         "type": "CentralTransitive",
-        "requested": "[3.3.5, )",
-        "resolved": "3.3.5",
-        "contentHash": "0qtGKHOYhQGCeUItP4RN8KJktsKD9j/B4IqmoecUL+ymReq69O71qEpZY6x0aQPZa5KDLXY41aEOOHZ9T6Uqgw=="
+        "requested": "[3.3.7, )",
+        "resolved": "3.3.7",
+        "contentHash": "4Rc3zup1sZqtlcgkWZOsjoVbhm+RkDvxrFDJfIxi7nr32ZgzVW+zCTBr827+KG/4r5owpchUjqx8tO4K2ZtpOw=="
       },
       "Spectre.Console": {
         "type": "CentralTransitive",

@@ -4,45 +4,45 @@
     "net10.0": {
       "Fisher": {
         "type": "Direct",
-        "requested": "[1.21.1, )",
-        "resolved": "1.21.1",
-        "contentHash": "OqlkeiJyHP0zCvasINO+hHGJtVXJnVfyLtsa7mvft4cJ/aEs+lAjgjnKF9Jyslxn+M0aCBlrrkUxmLisOkKLyA==",
+        "requested": "[1.29.0, )",
+        "resolved": "1.29.0",
+        "contentHash": "P4vqudLiqTSLKrsFEqPVB4l3r86jy99wMBgYGEEobOjcAqX5rQdK8Mn2HeuX7paVtcNS8k2LMh86K97OErmBdQ==",
         "dependencies": {
-          "JasperFx": "2.90.1",
-          "JasperFx.Events": "2.90.1",
+          "JasperFx": "2.102.0",
+          "JasperFx.Events": "2.102.0",
           "Microsoft.Data.Sqlite": "10.0.9",
           "Polly.Core": "8.6.5",
           "SQLitePCLRaw.bundle_e_sqlite3": "3.0.3",
-          "Weasel.Sqlite": "9.42.0",
-          "Weasel.Storage": "9.42.0"
+          "Weasel.Sqlite": "9.50.0",
+          "Weasel.Storage": "9.50.0"
         }
       },
       "NodaTime": {
         "type": "Direct",
-        "requested": "[3.3.5, )",
-        "resolved": "3.3.5",
-        "contentHash": "0qtGKHOYhQGCeUItP4RN8KJktsKD9j/B4IqmoecUL+ymReq69O71qEpZY6x0aQPZa5KDLXY41aEOOHZ9T6Uqgw=="
+        "requested": "[3.3.7, )",
+        "resolved": "3.3.7",
+        "contentHash": "4Rc3zup1sZqtlcgkWZOsjoVbhm+RkDvxrFDJfIxi7nr32ZgzVW+zCTBr827+KG/4r5owpchUjqx8tO4K2ZtpOw=="
       },
       "WolverineFx.Fisher": {
         "type": "Direct",
-        "requested": "[6.51.0, )",
-        "resolved": "6.51.0",
-        "contentHash": "L4oCAmvUjggnmbzGbIU7RwBca1IfwsgVmS+M60VpBj/7+uBBn7MZoNLFJs14KbpaeyiEIKHpQ4TPl8go87z8HA==",
+        "requested": "[6.68.4, )",
+        "resolved": "6.68.4",
+        "contentHash": "2pD/qA1Lwv8CPwOurqr8vWS4ooUq0eOQ+phVKjyuLj94/UQWJ8ybvb0uq1y3dVOHU3kA00KQX6g8YIcAfBN2ww==",
         "dependencies": {
-          "Fisher": "1.21.1",
-          "Weasel.Storage": "9.45.1",
-          "WolverineFx.Sqlite": "6.51.0"
+          "Fisher": "1.28.0",
+          "Weasel.Storage": "9.51.2",
+          "WolverineFx.Sqlite": "6.68.4"
         }
       },
       "WolverineFx.Http": {
         "type": "Direct",
-        "requested": "[6.51.0, )",
-        "resolved": "6.51.0",
-        "contentHash": "0qcG2SNQtikkUyZF3E6BR4T3IJ9mVvZxf8+9k04BONUonMbvJP6LAZytoN+qUbH3ffD0GTRayBe+///+3ZCP+Q==",
+        "requested": "[6.68.4, )",
+        "resolved": "6.68.4",
+        "contentHash": "w2GM/Pxf2bl8quwhqpyxs+htgqbQfEHGtaea4sI5YGhTqYsJ325ZUEVlVwQ69ad8PntXDwPmYjvVT+mmJohpEw==",
         "dependencies": {
           "Asp.Versioning.Abstractions": "[10.0.0, 11.0.0)",
-          "JasperFx.SourceGenerator": "2.90.1",
-          "WolverineFx": "6.51.0"
+          "JasperFx.SourceGenerator": "2.102.0",
+          "WolverineFx": "6.68.4"
         }
       },
       "Asp.Versioning.Abstractions": {
@@ -67,8 +67,8 @@
       },
       "JasperFx": {
         "type": "Transitive",
-        "resolved": "2.90.1",
-        "contentHash": "SicusPAVu3D+uQy7J6F+7qHgHzQFirWz9dNV3rB3/HUxTAG9YnDN6oFqLfuyNy45M5e9PSq4qHwsIRa2BKHHtQ==",
+        "resolved": "2.102.0",
+        "contentHash": "C0d8tXlR1avOvaBpYWri0VzJtpgfmVkK8opXAu2A7fVxsxPVof1xIQj+s0qAOSN8uav7E18iMA6Xhfamh267jg==",
         "dependencies": {
           "FastExpressionCompiler": "5.4.1",
           "ImTools": "4.0.0",
@@ -80,8 +80,8 @@
       },
       "JasperFx.SourceGenerator": {
         "type": "Transitive",
-        "resolved": "2.90.1",
-        "contentHash": "VbaN0TVxVM/DdnmQ2X5pEouwv0OI8N7AITzde8Wuteux/5aScBIoO7duSTOCzQNMCiZYvKG7rGHyH7UFStoqFg=="
+        "resolved": "2.102.0",
+        "contentHash": "gvaAyjd2cDZDfSMtEHwZhGQnhJeoQsVNLTP6NkB5tJ/zcB70jOzKFtC0OJI4pgK7W38vdHQuoCJQl1+nCPgghA=="
       },
       "Microsoft.Bcl.TimeProvider": {
         "type": "Transitive",
@@ -163,72 +163,72 @@
       },
       "Weasel.Core": {
         "type": "Transitive",
-        "resolved": "9.45.1",
-        "contentHash": "uHIgXXY/G6rKFIQZVpVSUT0M+8q22XA24CkHZSXclLF1YZ+MuXehQM4ICDMBCpRLcMg4HHsjAcem8L41hD7Cfw==",
+        "resolved": "9.51.2",
+        "contentHash": "xG90aK/KszywGYv1FRL8Bng7BQiUAmhJUFpvGjdFmy05tzJCnymHjDiP54u0c4iXoBKoVlBrx0BOP+q1h/N2/Q==",
         "dependencies": {
-          "JasperFx": "2.76.0"
+          "JasperFx": "2.101.0"
         }
       },
       "Weasel.Sqlite": {
         "type": "Transitive",
-        "resolved": "9.45.1",
-        "contentHash": "1ba3s4KGYD/PZNFGHEO6SFuY2r0euMAzhEDrkRenHuJ3AAa2CI73ZrR8Q4j4KF65gyeTFrAtZ+hPP7uV8UGzCQ==",
+        "resolved": "9.51.2",
+        "contentHash": "kqWmhd14EpQLrqeJ75Ex0UQJMlqW+7oL3w7jFl/wPkDHZ4jL7fhDnahyLJ/ILFT/9ve5h++nNb1SedNxv/19Fg==",
         "dependencies": {
           "Microsoft.Data.Sqlite": "10.0.9",
           "SQLitePCLRaw.bundle_e_sqlite3": "3.0.3",
-          "Weasel.Core": "9.45.1"
+          "Weasel.Core": "9.51.2"
         }
       },
       "Weasel.Storage": {
         "type": "Transitive",
-        "resolved": "9.45.1",
-        "contentHash": "bCKkg7G0qRsE/hBczwQPVOnBqFqd5Fa/LiCKd6s/Y98mv3Y6PbEpwyNkqqp1blXadk4BXjbAC9rpOyI481+PtQ==",
+        "resolved": "9.51.2",
+        "contentHash": "/XEOC8U/u6sCmZCYsMqaY/X8LPzSdZX1ktsaSjLA7sIIYgQ0QbWtIhZxF6W0Hhs+9OTAabfAjjvP8T6uy7lSfg==",
         "dependencies": {
-          "JasperFx.Events": "2.76.0",
-          "Weasel.Core": "9.45.1"
+          "JasperFx.Events": "2.101.0",
+          "Weasel.Core": "9.51.2"
         }
       },
       "WolverineFx": {
         "type": "Transitive",
-        "resolved": "6.51.0",
-        "contentHash": "Hm9xQ7zrbL5tkZKoxh15DqkLxgolMa7t8o4WAaMGbQyXHvRHSvbzvNhZ2HcVqfPYkWUZTyoRLMwzNi+ODOIsUw==",
+        "resolved": "6.68.4",
+        "contentHash": "CljrWizTlTQjWuXPlpo06/LTbaa4dCEAtDsWdvSswMpk8TAlyUMFs09CEmGEMMZvTiq6t/p7RfZ1Cx/6D7OfiA==",
         "dependencies": {
           "Cronos": "0.11.0",
-          "JasperFx": "2.90.1",
-          "JasperFx.Events": "2.90.1",
-          "JasperFx.SourceGenerator": "2.90.1",
+          "JasperFx": "2.102.0",
+          "JasperFx.Events": "2.102.0",
+          "JasperFx.SourceGenerator": "2.102.0",
           "NewId": "4.0.1"
         }
       },
       "WolverineFx.RDBMS": {
         "type": "Transitive",
-        "resolved": "6.51.0",
-        "contentHash": "gG91r6Ij6H7iZ6knkodXTVdRg2Qznt7oi4msr26i1YeZnGkYNuhYCylYyUYH+Z2ELMYRItzXlPuZabL8JX2oeA==",
+        "resolved": "6.68.4",
+        "contentHash": "72LUDGeZcvkGlELbGdoEMYytz1XhsDcOUdCLn4Hav4aOe7NKKjCzIFV2nPyY4j2MVqVGjf2X5yZbPS7jEDZATQ==",
         "dependencies": {
-          "Weasel.Core": "9.45.1",
-          "WolverineFx": "6.51.0"
+          "Weasel.Core": "9.51.2",
+          "WolverineFx": "6.68.4"
         }
       },
       "WolverineFx.Sqlite": {
         "type": "Transitive",
-        "resolved": "6.51.0",
-        "contentHash": "mnWxGwOyvYjUseZzWSAXhbtHEwqt+zPuoSV2UH1dIG7tdzkMhhwyUeC8M0U9dsYvfUmaFo5lEIn79P4dVy4iOQ==",
+        "resolved": "6.68.4",
+        "contentHash": "Fhoh8xVTwhXF3cmpmfsNjKsvd1CoLwDou+Xcb8JmahHlxKm3tjbZ+WtDyOUfCGEe0JFuZLLEwlsmtEgaPdWZIA==",
         "dependencies": {
-          "Weasel.Sqlite": "9.45.1",
-          "WolverineFx.RDBMS": "6.51.0"
+          "Weasel.Sqlite": "9.51.2",
+          "WolverineFx.RDBMS": "6.68.4"
         }
       },
       "gigtime.contracts": {
         "type": "Project",
         "dependencies": {
-          "NodaTime": "[3.3.5, )"
+          "NodaTime": "[3.3.7, )"
         }
       },
       "gigtime.domain": {
         "type": "Project",
         "dependencies": {
-          "JasperFx.Events": "[2.90.1, )",
-          "NodaTime": "[3.3.5, )"
+          "JasperFx.Events": "[2.102.0, )",
+          "NodaTime": "[3.3.7, )"
         }
       },
       "gigtime.platform": {
@@ -236,11 +236,11 @@
       },
       "JasperFx.Events": {
         "type": "CentralTransitive",
-        "requested": "[2.90.1, )",
-        "resolved": "2.90.1",
-        "contentHash": "+y/z+prDwr7dbxLSUscT7U2fBpeq62gwetntxCGJ+c93/8NGH3gGTA+OxqLQ4aTutdyEhRq63Mj+PNSKwPdfAQ==",
+        "requested": "[2.102.0, )",
+        "resolved": "2.102.0",
+        "contentHash": "xDAgHYqNwiX4+S6gnevMNhLjI03NRUb2gGqIpAHTd0CXcprcqGb4nivvExHgPoAEh5H0HFNJvn6fVjNGrhhSZg==",
         "dependencies": {
-          "JasperFx": "2.90.1"
+          "JasperFx": "2.102.0"
         }
       },
       "Spectre.Console": {
