@@ -20,7 +20,7 @@ namespace Internal.Generated.WolverineHandlers
 
         public override async System.Threading.Tasks.Task Handle(Microsoft.AspNetCore.Http.HttpContext httpContext)
         {
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Health.GetHealthEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Health.GetHealthEndpoint").SetTag("http.route", "/v1/health").SetTag("http.request.method", "GET");
             
             // The actual HTTP request handler execution
             var envelopeOfHealthDto_response = Gigtime.Server.Health.GetHealthEndpoint.Handle();

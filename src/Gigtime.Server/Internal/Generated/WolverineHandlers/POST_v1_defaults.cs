@@ -31,7 +31,7 @@ namespace Internal.Generated.WolverineHandlers
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.IEventOperations eventOperations = documentSession.Events;
             JasperFx.Events.IEventStoreOperations eventStoreOperations = documentSession.Events;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Catalogue.SetDefaultsEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Catalogue.SetDefaultsEndpoint").SetTag("http.route", "/v1/defaults").SetTag("http.request.method", "POST");
             // Reading the request body via JSON deserialization
             var (request, jsonContinue) = await ReadJsonAsync<Gigtime.Contracts.Catalogue.SetDefaultsRequest>(httpContext);
             if (jsonContinue == Wolverine.HandlerContinuation.Stop) return;

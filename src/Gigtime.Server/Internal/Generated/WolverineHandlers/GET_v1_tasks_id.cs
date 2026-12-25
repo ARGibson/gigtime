@@ -32,7 +32,7 @@ namespace Internal.Generated.WolverineHandlers
             // Building the Fisher session
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.Documents.IDocumentReadOperations documentReadOperations = documentSession;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Tasks.GetTaskEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Tasks.GetTaskEndpoint").SetTag("http.route", "/v1/tasks/{id}").SetTag("http.request.method", "GET");
             var id = (string?)httpContext.GetRouteValue("id");
             if(id == null)
             {

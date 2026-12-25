@@ -32,13 +32,14 @@ namespace Internal.Generated.WolverineHandlers
             // Building the Fisher session
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.Documents.IDocumentReadOperations documentReadOperations = documentSession;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Reporting.GetReportEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Reporting.GetReportEndpoint").SetTag("http.route", "/v1/report").SetTag("http.request.method", "GET");
             var dateTimeOffset = _timeProvider.GetUtcNow();
             string week_rawValue = httpContext.Request.Query["week"];
-            bool week = default;
+            bool week = false;
 
-            if (bool.TryParse(week_rawValue, out week))
+            if (bool.TryParse(week_rawValue, out var week_parsed))
             {
+                week = week_parsed;
             }
             else if (!string.IsNullOrEmpty(week_rawValue))
             {
@@ -47,10 +48,11 @@ namespace Internal.Generated.WolverineHandlers
             }
 
             string month_rawValue = httpContext.Request.Query["month"];
-            bool month = default;
+            bool month = false;
 
-            if (bool.TryParse(month_rawValue, out month))
+            if (bool.TryParse(month_rawValue, out var month_parsed))
             {
+                month = month_parsed;
             }
             else if (!string.IsNullOrEmpty(month_rawValue))
             {

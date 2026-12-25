@@ -33,7 +33,7 @@ namespace Internal.Generated.WolverineHandlers
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.IEventOperations eventOperations = documentSession.Events;
             JasperFx.Events.IEventStoreOperations eventStoreOperations = documentSession.Events;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Tasks.ResumeTaskEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Tasks.ResumeTaskEndpoint").SetTag("http.route", "/v1/tasks/resume").SetTag("http.request.method", "POST");
             var dateTimeOffset = _timeProvider.GetUtcNow();
             var loadedTaskCommand = await Gigtime.Server.Tasks.ResumeTaskEndpoint.LoadAsync(eventStoreOperations, httpContext, dateTimeOffset, httpContext.RequestAborted).ConfigureAwait(false);
             var result1 = Gigtime.Server.Tasks.ResumeTaskEndpoint.Validate(loadedTaskCommand, httpContext);
