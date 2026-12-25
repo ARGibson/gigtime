@@ -30,7 +30,7 @@ namespace Internal.Generated.WolverineHandlers
             // Building the Fisher session
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.Documents.IDocumentReadOperations documentReadOperations = documentSession;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Catalogue.GetDefaultsEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Catalogue.GetDefaultsEndpoint").SetTag("http.route", "/v1/defaults").SetTag("http.request.method", "GET");
             var catalogueView = await Gigtime.Server.Catalogue.GetDefaultsEndpoint.LoadAsync(documentReadOperations, httpContext.RequestAborted).ConfigureAwait(false);
             
             // The actual HTTP request handler execution

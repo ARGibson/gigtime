@@ -35,7 +35,7 @@ namespace Internal.Generated.WolverineHandlers
             // Building the Fisher session
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.Documents.IDocumentReadOperations documentReadOperations = documentSession;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Tasks.GetStatusEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Tasks.GetStatusEndpoint").SetTag("http.route", "/v1/status").SetTag("http.request.method", "GET");
             var dateTimeOffset = _timeProvider.GetUtcNow();
             var loadedStatus = await Gigtime.Server.Tasks.GetStatusEndpoint.LoadAsync(documentReadOperations, httpContext.RequestAborted).ConfigureAwait(false);
             

@@ -31,7 +31,7 @@ namespace Internal.Generated.WolverineHandlers
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.IEventOperations eventOperations = documentSession.Events;
             JasperFx.Events.IEventStoreOperations eventStoreOperations = documentSession.Events;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Catalogue.ArchiveClientEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Catalogue.ArchiveClientEndpoint").SetTag("http.route", "/v1/clients/{key}/archive").SetTag("http.request.method", "POST");
             var key = (string?)httpContext.GetRouteValue("key");
             if(key == null)
             {

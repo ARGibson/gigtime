@@ -30,13 +30,14 @@ namespace Internal.Generated.WolverineHandlers
             // Building the Fisher session
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.Documents.IDocumentReadOperations documentReadOperations = documentSession;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Catalogue.ListProjectsEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Catalogue.ListProjectsEndpoint").SetTag("http.route", "/v1/projects").SetTag("http.request.method", "GET");
             var client = httpContext.Request.Query["client"];
             string all_rawValue = httpContext.Request.Query["all"];
-            bool all = default;
+            bool all = false;
 
-            if (bool.TryParse(all_rawValue, out all))
+            if (bool.TryParse(all_rawValue, out var all_parsed))
             {
+                all = all_parsed;
             }
             else if (!string.IsNullOrEmpty(all_rawValue))
             {

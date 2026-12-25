@@ -33,7 +33,7 @@ namespace Internal.Generated.WolverineHandlers
             await using var documentSession = _outboxedSessionFactory.OpenSession(messageContext);
             JasperFx.Events.IEventOperations eventOperations = documentSession.Events;
             JasperFx.Events.IEventStoreOperations eventStoreOperations = documentSession.Events;
-            System.Diagnostics.Activity.Current?.SetTag("handler.type", "Gigtime.Server.Tasks.AddIntervalEndpoint");
+            Wolverine.Http.HttpHandler.RequestActivity(httpContext)?.SetTag("handler.type", "Gigtime.Server.Tasks.AddIntervalEndpoint").SetTag("http.route", "/v1/tasks/{id}/add").SetTag("http.request.method", "POST");
             var id = (string?)httpContext.GetRouteValue("id");
             if(id == null)
             {
