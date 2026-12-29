@@ -14,6 +14,6 @@
 		<PackageVersion Include="WolverineFx.Fisher" Version="6.68.4" />
 		<PackageVersion Include="WolverineFx.Http" Version="6.68.4" />
 		<!-- The MTP v2 variant matches the SDK's Microsoft.Testing.Platform runner. -->
-		<PackageVersion Include="xunit.v3.mtp-v2" Version="3.2.2" />
+		<PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4" />
 	</ItemGroup>
 </Project>
