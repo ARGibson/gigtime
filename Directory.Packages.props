@@ -5,7 +5,7 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageVersion Include="Alba" Version="9.0.1" />
-		<PackageVersion Include="Fisher" Version="1.29.0" />
+		<PackageVersion Include="Fisher" Version="2.4.0" />
 		<PackageVersion Include="JasperFx.Events" Version="2.102.0" />
 		<PackageVersion Include="NodaTime" Version="3.3.7" />
 		<PackageVersion Include="Shouldly" Version="4.3.0" />
